@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "SMM RED API v2",
+    "description": "Ready-to-import Postman collection for the SMM RED API v2 (https://smm.red/api). Set the collection variable `api_key` before running requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "endpoint",
+      "value": "https://smm.red/api/v2"
+    },
+    {
+      "key": "api_key",
+      "value": "YOUR_API_KEY_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Balance",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"balance\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Services",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"services\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Service Live Stats",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"stats\",\n  \"services\": \"2,4,23\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Add Order (Default + Idempotency)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"add\",\n  \"service\": 2,\n  \"link\": \"https://t.me/example_channel/123\",\n  \"quantity\": 100,\n  \"idempotency_key\": \"postman-demo-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Add Order (Custom Comments)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"add\",\n  \"service\": 82,\n  \"link\": \"https://example.com/post/123\",\n  \"comments\": \"Great breakdown\\nVery helpful\\nThanks for sharing\",\n  \"idempotency_key\": \"postman-comments-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Add Order (Scheduled Delay)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"add\",\n  \"service\": 2,\n  \"link\": \"https://t.me/example_channel/123\",\n  \"quantity\": 100,\n  \"delay\": 30,\n  \"idempotency_key\": \"postman-delayed-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Order Status (Single)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"status\",\n  \"order\": 100001\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Order Status (Bulk up to 100)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"status\",\n  \"orders\": \"100001,100002\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Refill Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"refill\",\n  \"order\": 100001\n}"
+        }
+      }
+    },
+    {
+      "name": "10. Cancel Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"cancel\",\n  \"order\": 100001\n}"
+        }
+      }
+    }
+  ]
+}
