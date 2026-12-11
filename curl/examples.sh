@@ -12,11 +12,11 @@ curl -sS -X POST "$ENDPOINT" \
   -d "{\"key\":\"$KEY\",\"action\":\"balance\"}"
 echo ""
 
-# 2. List active services
-curl -sS -X POST "$ENDPOINT" \
+# 2. List active services (capture into a variable to avoid SIGPIPE with pipefail)
+SERVICES_JSON="$(curl -sS -X POST "$ENDPOINT" \
   -H "Content-Type: application/json" \
-  -d "{\"key\":\"$KEY\",\"action\":\"services\"}" | head -c 400
-echo ""
+  -d "{\"key\":\"$KEY\",\"action\":\"services\"}")"
+printf '%s\n' "${SERVICES_JSON:0:400}"
 
 # 3. Fetch live speed & start-time stats for specific services (up to 100 IDs)
 curl -sS -X POST "$ENDPOINT" \
