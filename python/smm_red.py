@@ -76,10 +76,17 @@ class SmmRedClient:
         service: Optional[int] = None,
         services: Optional[Iterable[int]] = None,
     ) -> list[dict[str, Any]]:
-        """Return live start-time, throughput and queue statistics (up to 100 IDs)."""
+        """Return live start-time, throughput and queue statistics (up to 100 IDs).
+
+        Pass neither argument (both None) to fetch stats for all active services.
+        Passing an explicit empty `services=[]` returns [] without calling the API.
+        """
         params: dict[str, Any] = {}
         if services is not None:
-            params["services"] = ",".join(str(int(s)) for s in services)
+            ids = [str(int(s)) for s in services]
+            if not ids:
+                return []
+            params["services"] = ",".join(ids)
         elif service is not None:
             params["service"] = int(service)
         return self.request("stats", params)
