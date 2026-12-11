@@ -19,8 +19,12 @@ $services = $client->services();
 echo 'Active services: ' . count($services) . "\n";
 
 // Example idempotent order creation (uncomment to place a real order):
-// $order = $client->add(1, 'https://t.me/example_channel/123', [
+// Persist a deterministic key per business order BEFORE calling add() so retries
+// after a network timeout reuse the exact same idempotency_key and parameters:
+// $myOrderId = '2026-0001';
+// $idempotencyKey = 'order-' . $myOrderId;
+// $order = $client->add(2, 'https://t.me/example_channel/123', [
 //     'quantity' => 100,
-//     'idempotency_key' => 'order-' . bin2hex(random_bytes(8)),
+//     'idempotency_key' => $idempotencyKey,
 // ]);
 // print_r($client->status((int) $order['order']));
