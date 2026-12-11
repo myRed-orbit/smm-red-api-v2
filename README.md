@@ -24,8 +24,8 @@ Lightweight, zero-dependency client examples for connecting websites, reseller p
 | --- | --- | --- | --- |
 | `balance` | `key` | | Returns account balance and currency (`USD`) |
 | `services` | `key` | | Returns active services with rates, min/max, `refill` and `cancel` flags |
-| `stats` | `key` | `service` or `services` (up to 100) | Returns live start-time and speed statistics |
-| `add` | `key`, `service`, `link`, `quantity` (or `comments`) | `answer_number`, `delay`, `idempotency_key` | Creates an order (`Default`, `Custom Comments`, or `Poll`) |
+| `stats` | `key` | `service` or `services` (up to 100) | Returns live start-time and speed statistics (omit to fetch all active services; passing `[]` in SDK clients returns `[]`) |
+| `add` | `key`, `service`, `link`, `quantity` (or `comments`; plus 0-based `answer_number` for `Poll`) | `delay`, `idempotency_key` | Creates an order (`Default`, `Custom Comments`, or `Poll`) |
 | `status` | `key`, `order` or `orders` (up to 100) | | Checks order status, net `charge`, `start_count`, and `remains` |
 | `refill` | `key`, `order` or `orders` (up to 100) | | Requests refill for eligible orders |
 | `cancel` | `key`, `order` or `orders` (up to 100) | | Requests cancellation for eligible orders |
@@ -64,11 +64,13 @@ python3 python/example.py
 ```
 
 ```python
-from smm_red import SmmRedClient
+import os
+from python.smm_red import SmmRedClient
 
-client = SmmRedClient("YOUR_API_KEY")
+client = SmmRedClient(os.environ["SMM_RED_API_KEY"])
 print(client.balance())
 
+# Save a stable key per order so timeout retries never double-charge
 order = client.add(
     service=2,
     link="https://t.me/example_channel/123",
