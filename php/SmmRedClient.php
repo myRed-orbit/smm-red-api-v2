@@ -48,9 +48,16 @@ final class SmmRedClient
             throw new RuntimeException('cURL error: ' . $curlError);
         }
 
-        $decoded = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+        $decoded = json_decode($raw, true);
+        if ($httpCode < 200 || $httpCode >= 300) {
+            $detail = is_array($decoded)
+                ? (string) ($decoded['error'] ?? $decoded['message'] ?? $raw)
+                : $raw;
+            throw new RuntimeException("HTTP {$httpCode}: " . trim($detail));
+        }
+
         if (! is_array($decoded)) {
-            throw new RuntimeException('Unexpected API response (HTTP ' . $httpCode . ').');
+            throw new RuntimeException('Invalid JSON response from API (HTTP ' . $httpCode . ').');
         }
         if (isset($decoded['error'])) {
             throw new RuntimeException((string) $decoded['error']);
@@ -69,11 +76,18 @@ final class SmmRedClient
         return $this->request('services');
     }
 
-    /** @param int|list<int>|null $services */
+    /**
+     * Pass null to fetch stats for all active services; passing [] returns [] immediately.
+     *
+     * @param int|list<int>|null $services
+     */
     public function stats(int|array|null $services = null): array
     {
         $params = [];
         if (is_array($services)) {
+            if ($services === []) {
+                return [];
+            }
             $params['services'] = implode(',', array_map('intval', $services));
         } elseif (is_int($services)) {
             $params['service'] = $services;
