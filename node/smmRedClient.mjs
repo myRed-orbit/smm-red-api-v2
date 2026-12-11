@@ -56,6 +56,7 @@ export class SmmRedClient {
 
   stats(services) {
     if (Array.isArray(services)) {
+      if (services.length === 0) return Promise.resolve([]);
       return this.request('stats', { services: services.join(',') });
     }
     if (services !== undefined && services !== null) {
