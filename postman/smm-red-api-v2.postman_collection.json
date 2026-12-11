@@ -76,7 +76,7 @@
       }
     },
     {
-      "name": "5. Add Order (Custom Comments)",
+      "name": "5. Add Order (Custom Comments, min 10)",
       "request": {
         "method": "POST",
         "header": [
@@ -86,12 +86,27 @@
         "url": "{{endpoint}}",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"add\",\n  \"service\": 82,\n  \"link\": \"https://example.com/post/123\",\n  \"comments\": \"Great breakdown\\nVery helpful\\nThanks for sharing\",\n  \"idempotency_key\": \"postman-comments-001\"\n}"
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"add\",\n  \"service\": 82,\n  \"link\": \"https://www.youtube.com/watch?v=example1234\",\n  \"comments\": \"Great breakdown\\nVery helpful explanation\\nThanks for sharing this\\nClear and easy to follow\\nBookmarking for later\\nSuper useful walkthrough\\nLearned something new today\\nAppreciate the details\\nSolid tips here\\nLooking forward to the next video\",\n  \"idempotency_key\": \"postman-comments-001\"\n}"
         }
       }
     },
     {
-      "name": "6. Add Order (Scheduled Delay)",
+      "name": "6. Add Order (Poll Vote, 0-based answer_number)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "{{endpoint}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{api_key}}\",\n  \"action\": \"add\",\n  \"service\": 49,\n  \"link\": \"https://t.me/example_channel/123\",\n  \"quantity\": 10,\n  \"answer_number\": 0,\n  \"idempotency_key\": \"postman-poll-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Add Order (Scheduled Delay)",
       "request": {
         "method": "POST",
         "header": [
@@ -106,7 +121,7 @@
       }
     },
     {
-      "name": "7. Order Status (Single)",
+      "name": "8. Order Status (Single)",
       "request": {
         "method": "POST",
         "header": [
@@ -121,7 +136,7 @@
       }
     },
     {
-      "name": "8. Order Status (Bulk up to 100)",
+      "name": "9. Order Status (Bulk up to 100)",
       "request": {
         "method": "POST",
         "header": [
@@ -136,7 +151,7 @@
       }
     },
     {
-      "name": "9. Refill Order",
+      "name": "10. Refill Order",
       "request": {
         "method": "POST",
         "header": [
@@ -151,7 +166,7 @@
       }
     },
     {
-      "name": "10. Cancel Order",
+      "name": "11. Cancel Order",
       "request": {
         "method": "POST",
         "header": [
