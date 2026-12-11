@@ -1,7 +1,6 @@
 """Quickstart example for the SMM RED API v2 Python client."""
 
 import os
-import uuid
 from smm_red import SmmRedClient, SmmRedApiError
 
 
@@ -28,11 +27,15 @@ def main() -> None:
     print(f"Live stats returned for {len(stats)} service(s)")
 
     # 4. Example: create an idempotent order (commented out to avoid accidental spend)
+    # Persist a stable key per business order BEFORE sending so timeout retries
+    # reuse the exact same idempotency_key and parameters without double-charging:
+    # my_order_id = "2026-0001"
+    # idempotency_key = f"order-{my_order_id}"
     # order = client.add(
-    #     service=sample_ids[0],
+    #     service=2,
     #     link="https://t.me/example_channel/123",
     #     quantity=100,
-    #     idempotency_key=f"demo-{uuid.uuid4().hex[:12]}",
+    #     idempotency_key=idempotency_key,
     # )
     # print("Created order:", order)
     # print("Status:", client.status(order=order["order"]))
